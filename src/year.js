@@ -14,13 +14,15 @@ const YEAR_DATASETS = {
     title: 'Digital Economy Solution Navigator',
     data: 'data/data.json',
     awards: 'data/awards_2025.json',
+    awardTitle: '2025 Global Call · Awardees',
     logo: 'assets/logo.png'
   },
   '2026': {
     label: '2026 Global Call for Sustainable Industrial AI-Powered Solutions',
     title: 'AI & Digital Solution Navigator',
     data: 'data/data_2026.json',
-    awards: null,
+    awards: 'data/awards_2026.json',
+    awardTitle: '2026 Global Call · Awardees',
     logo: 'assets/logo_2026.png'
   }
 };
@@ -76,7 +78,11 @@ const YearSwitch = {
 
     // Show a neutral award placeholder until a call has confirmed awardees.
     const awardWall = document.getElementById('awardWall');
+    const awardWallTitle = document.getElementById('awardWallTitle');
     const awardPlaceholder = document.getElementById('awardPlaceholder');
+    if (awardWallTitle && cfg.awardTitle) {
+      awardWallTitle.textContent = cfg.awardTitle;
+    }
     if (awardPlaceholder) {
       awardPlaceholder.hidden = Boolean(cfg.awards);
     }

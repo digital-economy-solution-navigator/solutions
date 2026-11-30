@@ -1,0 +1,128 @@
+{
+  "published": true,
+  "call": "2026 Global Call for Sustainable Industrial AI-Powered Solutions",
+  "methodology": "The 2026 Global Call recognised Emerging Solution and Deployable Solution awards across five thematic areas. Award details follow the certificates presented at the AIM Global Forum on 26 November 2026.",
+  "groups": [
+    {
+      "name": "AI for Green, Resilient and Sustainable Industry",
+      "slots": [
+        {
+          "class": "Emerging Solution",
+          "organisation": "BEYONDDATA INFORMATION COMMUNICATION TECHNOLOGY LTD (BEYONDDATA ICT)",
+          "title": "BSF AI Hub: Industrial AI for Circular Aquaculture & Insect Protein",
+          "country": "Kenya",
+          "region": "Sub-Saharan Africa",
+          "citation": "An AI-powered operating system that converts organic waste into insect protein and fish feed while monitoring water quality, predicting harvests and linking farmers to markets."
+        },
+        {
+          "class": "Emerging Solution",
+          "organisation": "Yalong River Hydropower Development Company, Ltd. & Huawei Technologies Co., Ltd.",
+          "title": "AI-Powered Green Energy Solution: Building Resilience in Harsh Scenarios",
+          "country": "China",
+          "region": "East Asia and Pacific",
+          "citation": "An AI solution for wind and solar plants at high-altitude sites, using forecasting, diagnosis and robotic inspection to support safer remote operations."
+        },
+        {
+          "class": "Deployable Solution",
+          "organisation": "SmartEye",
+          "title": "AI-Powered Industrial Energy & Resource Optimization Platform",
+          "country": "Jordan",
+          "region": "Middle East and North Africa",
+          "citation": "A hardware-agnostic AI and IoT platform that identifies and reduces industrial energy waste while supporting ESG compliance."
+        }
+      ]
+    },
+    {
+      "name": "Embodied AI, Industrial Robotics and Smart Manufacturing",
+      "slots": [
+        {
+          "class": "Deployable Solution",
+          "organisation": "AgiBot Innovation (Shanghai) Technology Co., Ltd.",
+          "title": "AGIBOT G2 Humanoid Robot for Production Line Loading and Unloading",
+          "country": "China",
+          "region": "East Asia and Pacific",
+          "citation": "A humanoid robot for loading and unloading production lines, combining visual-force perception, reinforcement learning and fleet scheduling. Key technology contributed by Shanghai Longcheer Technology Co., Ltd."
+        },
+        {
+          "class": "Deployable Solution",
+          "organisation": "Unitree Robotics",
+          "title": "AI-Powered Quadruped Robot Inspection for High-Risk Industrial Facilities",
+          "country": "China",
+          "region": "East Asia and Pacific",
+          "citation": "A quadruped robot for routine inspection of high-risk industrial facilities, reducing worker exposure to hazards while collecting equipment data."
+        }
+      ]
+    },
+    {
+      "name": "Industrial AI Models and Intelligent Decision-Making",
+      "slots": [
+        {
+          "class": "Emerging Solution",
+          "organisation": "Concerned Youth Initiative for Climate Action (CYICA)",
+          "title": "D-Sorghum AI: Decentralized Agricultural Diagnostic & Climate Adaptation Network",
+          "country": "Nigeria",
+          "region": "Sub-Saharan Africa",
+          "citation": "A machine learning and decentralized data framework that supports drought-resilient sorghum yields and supply chains for smallholders in north-eastern Nigeria."
+        },
+        {
+          "class": "Deployable Solution",
+          "organisation": "Infrared City GmbH",
+          "title": "infrared.city: The Climate Intelligence Layer for Cities, Buildings, and Industry",
+          "country": "Austria",
+          "region": "Europe and Central Asia",
+          "citation": "A microclimate simulation service that models heat, wind, sun and daylight at metre resolution through a web application, API and design-tool plugins."
+        }
+      ]
+    },
+    {
+      "name": "Industrial Digital Infrastructure and Data Ecosystems",
+      "slots": [
+        {
+          "class": "Emerging Solution",
+          "organisation": "Tamalaki Business Network Ltd",
+          "title": "Factora IoT",
+          "country": "Kenya",
+          "region": "Sub-Saharan Africa",
+          "citation": "An AI copilot and live IoT layer inside a factory ERP, linking temperature, energy and machine data to batches, work orders and unit costs."
+        },
+        {
+          "class": "Deployable Solution",
+          "organisation": "URAVU LABS PRIVATE LIMITED",
+          "title": "Clausius Platform: AI-Driven Water-Positive Cooling and Renewable Water Generation",
+          "country": "India",
+          "region": "South Asia",
+          "citation": "A closed-loop cooling platform that uses real-time IoT data and industrial waste heat to reduce groundwater reliance in water-intensive industry."
+        },
+        {
+          "class": "Deployable Solution",
+          "organisation": "Base Computing S.A.S.",
+          "title": "PLASMA, the AI maintenance copilot for Latin America's agro-industrial plants",
+          "country": "Colombia",
+          "region": "Latin America and the Caribbean",
+          "citation": "A maintenance platform that combines work-order records, field reports and an AI interface to support plant teams, with records sealed on blockchain."
+        }
+      ]
+    },
+    {
+      "name": "Industrial Ecosystem Enablers: Finance, Skills and Market Access",
+      "slots": [
+        {
+          "class": "Emerging Solution",
+          "organisation": "Aseel Technology Corporation",
+          "title": "Buy Good: AI market access for women-led small producers in Afghanistan",
+          "country": "United States",
+          "region": "North America",
+          "citation": "A marketplace and payment network connecting women-led micro-enterprises in Afghanistan with international buyers, with AI support for listings, pricing signals and finance readiness."
+        },
+        {
+          "class": "Deployable Solution",
+          "organisation": "Ministry of Basic and Senior Secondary Education (MBSSE), and EdTech Hub (AI Observatory)",
+          "title": "EDITH",
+          "country": "Sierra Leone",
+          "region": "Sub-Saharan Africa",
+          "citation": "A WhatsApp assistant that gives education ministry staff cited answers from school records and official documents in Sierra Leone."
+        }
+      ]
+    }
+  ]
+}

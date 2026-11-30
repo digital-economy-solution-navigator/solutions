@@ -1,10 +1,10 @@
 /**
- * Award wall for the 2025 Global Call.
+ * Award wall for the selected Global Call.
  *
  * Reads its own file, independent of the scoring dataset. The number of award
  * categories and slots is defined entirely by that file; nothing is assumed
- * about the 2025 selection until names are supplied. No score, rank, star
- * rating or evidence tier is read here.
+ * about a selection until names are supplied. No score, rank, star rating or
+ * evidence tier is read here.
  */
 
 function awardEscape(value) {
@@ -62,6 +62,8 @@ async function renderAwardWall() {
   const groups = Array.isArray(payload.groups) ? payload.groups : [];
   const published = payload.published === true;
   const slots = groups.reduce((n, group) => n + ((group.slots || []).length), 0);
+  const yearMatch = String(payload.call || '').match(/20\d{2}/);
+  const callYear = yearMatch ? yearMatch[0] : '2025';
 
   if (count) {
     count.textContent = published && slots
@@ -71,7 +73,7 @@ async function renderAwardWall() {
 
   let status = '';
   if (!published) {
-    status = `<div class="award-status">Award categories and names for the 2025
+    status = `<div class="award-status">Award categories and names for the ${callYear}
       Global Call will appear here once the selection is confirmed. No awardee is
       shown before confirmation.${groups.length ? ' The categories below are a layout preview.' : ''}</div>`;
   } else if (!slots) {
@@ -95,7 +97,7 @@ async function renderAwardWall() {
 
   // Recognition is tied to the submitted solution, not to the wider body of
   // work of the organisation. The historical awards themselves are unchanged.
-  const scope = '<p class="award-scope-note">Recognition shown above relates to the submitted solution within the scope of the 2025 Global Call. It is not an endorsement of an organization’s wider activities. <a href="#disclaimer" class="disclaimer-link" data-open-disclaimer>Read the full disclaimer.</a></p>';
+  const scope = `<p class="award-scope-note">Recognition shown above relates to the submitted solution within the scope of the ${callYear} Global Call. It is not an endorsement of an organization’s wider activities. <a href="#disclaimer" class="disclaimer-link" data-open-disclaimer>Read the full disclaimer.</a></p>`;
 
   body.innerHTML = `${status}${groupHtml}${methodology}${scope}`;
   root.hidden = false;
