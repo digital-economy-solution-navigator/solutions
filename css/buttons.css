@@ -7,7 +7,9 @@
   cursor: pointer;
   background: var(--brand);
   color: #00131B;
+  font-size: 14px;
   font-weight: 700;
+  text-decoration: none;
   min-width: 120px;
   height: 40px;
   display: inline-flex;
@@ -19,6 +21,13 @@
   user-select: none;
   /* Ensure minimum touch target size */
   min-height: 44px;
+}
+
+.btn:link,
+.btn:visited,
+.btn:hover,
+.btn:focus {
+  text-decoration: none;
 }
 
 .btn.secondary {

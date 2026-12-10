@@ -7,6 +7,7 @@
       "name": "Enabling Policies & Regulatory Innovation",
       "slots": [
         {
+          "id": 373,
           "class": "Emerging solution",
           "organisation": "PIChE CAMANAVA",
           "title": "HydroGuard: Water Compliance AI consultant",
@@ -15,6 +16,7 @@
           "citation": "HydroGuard is an AI-powered, no-code platform that simplifies water regulation compliance by providing real-time, citation-backed guidance, making regulatory adherence easier and more accessible for SMEs and local governments."
         },
         {
+          "id": 602,
           "class": "Implemented solution",
           "organisation": "SuperHuman Race Foundation",
           "title": "Dynamic Emission Factors for an Integrated Net-zero Ecosystem (DEFINE)",
@@ -28,6 +30,7 @@
       "name": "Inclusive Digital Innovation Skills & Entrepreneurial Talent Development",
       "slots": [
         {
+          "id": 434,
           "class": "Emerging solution",
           "organisation": "Center for Senior Citizens",
           "title": "eLEVATE Lanka: Digital Empowerment for Inclusive Growth of Women, Youth, and MSMEs",
@@ -36,6 +39,7 @@
           "citation": "eLEVATE Lanka aims to bridge digital and economic divides in Sri Lanka through inclusive digital skills training and MSME support, with a focus on marginalized communities."
         },
         {
+          "id": 483,
           "class": "Implemented solution",
           "organisation": "Wootlab Innovations",
           "title": "LevelUp Series",
@@ -49,6 +53,7 @@
       "name": "Innovation Acceleration & Knowledge Sharing",
       "slots": [
         {
+          "id": 493,
           "class": "Emerging solution",
           "organisation": "Communiqué Media & Insights Company",
           "title": "Communiqué OS",
@@ -57,6 +62,7 @@
           "citation": "Communiqué OS is an AI-powered intelligence platform designed to make Africa's creative economy visible, valuable, and investable by aggregating real-time data on deals, people, and opportunities."
         },
         {
+          "id": 477,
           "class": "Implemented solution",
           "organisation": "Farmonaut",
           "title": "Farmonaut: Accelerating Local Innovation Through Satellite & Blockchain Intelligence",
@@ -70,6 +76,7 @@
       "name": "MSME Empowerment & Local Digital Innovation",
       "slots": [
         {
+          "id": 282,
           "class": "Emerging solution",
           "organisation": "FundingPro",
           "title": "FundingPro: AI Platform for Inclusive Access to Grant Funding",
@@ -78,6 +85,7 @@
           "citation": "FundingPro is an AI-driven platform designed to democratize access to grant funding, especially for NGOs, MSMEs, and public entities in underserved regions."
         },
         {
+          "id": 650,
           "class": "Implemented solution",
           "organisation": "eNGO Misr | NEQABTY",
           "title": "Neqabty: AI-Powered Digital Platform for Labor Unions",
@@ -91,6 +99,7 @@
       "name": "Stable and Resilient Digital Supply Chains",
       "slots": [
         {
+          "id": 439,
           "class": "Emerging solution",
           "organisation": "Selah Studio",
           "title": "AgriPulsr AI — Farm Brain for Climate-Resilient Smallholders",
@@ -99,6 +108,7 @@
           "citation": "AgriPulsr AI offers an innovative AI-driven platform to assist smallholder farmers by providing disease detection, weather forecasting, market matching, and finance readiness."
         },
         {
+          "id": 669,
           "class": "Implemented solution",
           "organisation": "Anhui Conch Cement Co., Ltd.",
           "title": "First large model in the Building Materials Industry: Conch Yungong Large Model",

@@ -73,6 +73,11 @@ const LibraryView = {
     if (more) more.hidden = rows.length <= this.limit;
   },
 
+  goToList() {
+    AppRouter.navigate({ view: 'list', id: null });
+    setView();
+  },
+
   renderDetail(id) {
     const host = document.getElementById('detailContent');
     if (!host) return;
@@ -80,7 +85,7 @@ const LibraryView = {
     const index = rows.findIndex(function (row) { return String(row.ID) === String(id); });
 
     if (index === -1) {
-      host.innerHTML = '<div class="library-empty">This solution is not available in the selected call. <button class="btn primary" onclick="AppRouter.navigate({view: \'list\', id: null})">Back to results</button></div>';
+      host.innerHTML = '<div class="library-empty">This solution is not available in the selected call. <button class="btn secondary" onclick="LibraryView.goToList()">Back to results</button></div>';
       return;
     }
 
@@ -99,13 +104,19 @@ const LibraryView = {
     if (prev) {
       prev.disabled = index === 0;
       prev.onclick = function () {
-        if (index > 0) AppRouter.navigate({ view: 'solution', id: String(rows[index - 1].ID) });
+        if (index > 0) {
+          AppRouter.navigate({ view: 'solution', id: String(rows[index - 1].ID) });
+          setView();
+        }
       };
     }
     if (next) {
       next.disabled = index === rows.length - 1;
       next.onclick = function () {
-        if (index < rows.length - 1) AppRouter.navigate({ view: 'solution', id: String(rows[index + 1].ID) });
+        if (index < rows.length - 1) {
+          AppRouter.navigate({ view: 'solution', id: String(rows[index + 1].ID) });
+          setView();
+        }
       };
     }
   }

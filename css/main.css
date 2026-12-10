@@ -32,11 +32,11 @@
 @import url('variables.css');
 @import url('base.css');
 @import url('header.css');
-@import url('controls.css');
-@import url('buttons.css');
+@import url('controls.css?v=20261210e');
+@import url('buttons.css?v=20261210b');
 @import url('kpis.css');
 @import url('grid.css');
-@import url('awards.css?v=20261123');
+@import url('awards.css?v=20261210f');
 @import url('library.css?v=20261210');
 @import url('modals.css');
 @import url('solutions-modal.css');

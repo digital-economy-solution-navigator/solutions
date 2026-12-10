@@ -89,7 +89,11 @@
   display: flex;
   flex-wrap: wrap;
   gap: 14px 18px;
-  align-items: end;
+  align-items: flex-start;
+}
+
+.desktop-filters label {
+  align-self: flex-start;
 }
 
 .mobile-filters {

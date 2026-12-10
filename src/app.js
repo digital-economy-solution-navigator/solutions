@@ -75,6 +75,14 @@ async function loadDataset(year) {
   AppRouter.navigate({ year: year }, true);
 }
 
+/** Builds a URL that switches view while keeping the selected call and query. */
+function viewSwitchUrl(view) {
+  const query = AppRouter.parse().q;
+  return '?view=' + encodeURIComponent(view) +
+    '&year=' + encodeURIComponent(YearSwitch.current) +
+    (query ? '&q=' + encodeURIComponent(query) : '');
+}
+
 /**
  * Shows the view selected by the URL and renders only that view.
  */
@@ -107,8 +115,20 @@ async function setView() {
   if (searchInput && searchInput.value !== state.q) searchInput.value = state.q;
   appState.filters.query = state.q;
 
+  const inLibrary = state.view !== 'dashboard';
+  const switchUrl = viewSwitchUrl(inLibrary ? 'dashboard' : 'list');
+
   document.querySelectorAll('#browseSolutions, #mobileBrowseSolutions').forEach(function (link) {
-    link.href = '?view=list&year=' + encodeURIComponent(YearSwitch.current);
+    link.href = switchUrl;
+    link.title = inLibrary ? 'Return to the map dashboard' : 'Browse all solutions';
+    if (link.id === 'browseSolutions') {
+      link.textContent = inLibrary ? 'Back to map' : 'Browse solutions';
+    } else {
+      const icon = link.querySelector('.btn-icon');
+      const label = link.querySelector('.btn-text');
+      if (icon) icon.textContent = inLibrary ? '🗺️' : '📋';
+      if (label) label.textContent = inLibrary ? 'Map' : 'Browse';
+    }
   });
 
   if (state.view === 'dashboard') {
@@ -188,9 +208,10 @@ async function init() {
   });
   
   // Set up control button event listeners
-  utils.el('clear')?.addEventListener('click', () => { 
-    appState.clearFilters(); 
-    renderAll(); 
+  utils.el('clear')?.addEventListener('click', () => {
+    appState.clearFilters();
+    AppRouter.navigate({ q: null }, true);
+    refreshCurrentView();
   });
   utils.el('toggleKiosk')?.addEventListener('click', toggleKioskMode);
   utils.el('toggleTheme')?.addEventListener('click', () => { ThemeManager.toggle(); });
@@ -323,8 +344,6 @@ function initHamburgerMenu() {
   // Connect mobile buttons to desktop functionality
   const mobileButtons = {
     'mobileToggleTheme': 'toggleTheme',
-    'mobileShowQRCode': 'showQRCode',
-    'mobileShowWebsiteQR': 'showWebsiteQR',
     'mobileToggleKiosk': 'toggleKiosk'
   };
   
@@ -436,7 +455,6 @@ document.addEventListener('DOMContentLoaded', function() {
   try {
     init();
     initializeAboutToggle();
-    initializeQRCodeModal();
     initializeDisclaimer();
     initializeFullDisclaimer();
     console.log('✅ UNGA Analytics Dashboard initialized successfully');

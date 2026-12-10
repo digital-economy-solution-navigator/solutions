@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/css/flag-icons.min.css">
   
   <!-- Modular CSS Styles -->
-  <link href="css/main.css?v=20261210" rel="stylesheet">
+  <link href="css/main.css?v=20261210f" rel="stylesheet">
   <link href="css/flags.css" rel="stylesheet">
 </head>
 
@@ -38,14 +38,7 @@
         <button id="toggleTheme" class="btn secondary" title="Toggle Theme">
           🌙
         </button>
-        <button id="showQRCode" class="btn secondary" title="Submit Your Solution">
-          Submit Solutions
-        </button>
-        <!-- Temporary website QR access -->
-        <button id="showWebsiteQR" class="btn secondary" title="Open website QR code">
-          Website QR
-        </button>
-        <a id="browseSolutions" class="btn primary" href="?view=list" title="Browse all solutions">
+        <a id="browseSolutions" class="btn secondary" href="?view=list" title="Browse all solutions">
           Browse solutions
         </a>
         <button id="toggleKiosk" class="btn secondary" title="Show filter controls">
@@ -455,16 +448,7 @@
           <span class="btn-icon">🌙</span>
           <span class="btn-text">Theme</span>
         </button>
-        <button id="mobileShowQRCode" class="btn secondary mobile-btn" title="Submit Your Solution">
-          <span class="btn-icon">📝</span>
-          <span class="btn-text">Submit</span>
-        </button>
-        <!-- Temporary website QR access -->
-        <button id="mobileShowWebsiteQR" class="btn secondary mobile-btn" title="Open website QR code">
-          <span class="btn-icon">🔗</span>
-          <span class="btn-text">Site QR</span>
-        </button>
-        <a id="mobileBrowseSolutions" class="btn primary mobile-btn" href="?view=list" title="Browse all solutions">
+        <a id="mobileBrowseSolutions" class="btn secondary mobile-btn" href="?view=list" title="Browse all solutions">
           <span class="btn-icon">📋</span>
           <span class="btn-text">Browse</span>
         </a>
@@ -494,67 +478,6 @@
     </p>
   </div>
 
-  <!-- QR Code Modal -->
-  <div id="qrCodeModal" class="modal">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h2>📝 Submit Your Solution</h2>
-        <button id="closeQRCode" class="close-btn">&times;</button>
-      </div>
-      <div class="modal-body">
-        <div class="qr-code-container">
-          <div class="qr-code-wrapper">
-            <img src="assets/form_qr_new.png" alt="QR Code to Submit Solution" class="qr-code-image" />
-          </div>
-          <div class="qr-code-info">
-            <h3>Join the Global Call for Solutions</h3>
-            <p>Scan this QR code with your mobile device to submit your innovative solution and be part of the global movement for positive change. <a href="https://forms.cloud.microsoft/e/vcphQrbaEc?origin=QRCode" target="_blank" rel="noopener noreferrer" class="desktop-link">If you're using a desktop, click here to submit your solution.</a></p>
-            <div class="qr-code-features">
-              <div class="feature">
-                <span class="feature-icon">🌍</span>
-                <span>Global Impact</span>
-              </div>
-              <div class="feature">
-                <span class="feature-icon">🚀</span>
-                <span>Innovation Focus</span>
-              </div>
-              <div class="feature">
-                <span class="feature-icon">🤝</span>
-                <span>Community Driven</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Temporary website QR modal -->
-  <div id="websiteQRModal" class="modal" role="dialog" aria-modal="true"
-       aria-labelledby="websiteQRTitle">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h2 id="websiteQRTitle">🔗 Website QR Code</h2>
-        <button id="closeWebsiteQR" class="close-btn">&times;</button>
-      </div>
-      <div class="modal-body">
-        <div class="qr-code-container">
-          <div class="qr-code-wrapper">
-            <img src="assets/website_qr.png" alt="QR code to the 2026 dashboard" class="qr-code-image" />
-          </div>
-          <div class="qr-code-info">
-            <h3>Open the 2026 dashboard</h3>
-            <p>Scan this QR code with your mobile device to open the dashboard.
-              <a href="https://digital-economy-solution-navigator.github.io/solutions/?year=2026"
-                 target="_blank" rel="noopener noreferrer" class="desktop-link">If you're using a desktop, click here.</a>
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-
   <!-- Full Disclaimer Modal: information, assessment and recognition -->
   <div id="fullDisclaimerModal" class="modal" role="dialog" aria-modal="true"
        aria-labelledby="fullDisclaimerTitle" aria-describedby="fullDisclaimerBody">
@@ -583,15 +506,15 @@
   <script src="src/theme.js"></script>
   <script src="src/data.js"></script>
   <script src="src/search.js"></script>
-  <script src="src/cards.js"></script>
+  <script src="src/cards.js?v=20261210b"></script>
   <script src="src/router.js"></script>
-  <script src="src/state.js"></script>
+  <script src="src/state.js?v=20261210f"></script>
   <script src="src/renderers.js"></script>
-  <script src="src/library.js"></script>
+  <script src="src/library.js?v=20261210d"></script>
   <script src="src/map.js"></script>
   <script src="src/filters.js"></script>
-  <script src="src/modals.js"></script>
-  <script src="src/awards.js"></script>
-  <script src="src/app.js"></script>
+  <script src="src/modals.js?v=20261210e"></script>
+  <script src="src/awards.js?v=20261210f"></script>
+  <script src="src/app.js?v=20261210g"></script>
   </body>
 </html>

@@ -7,6 +7,7 @@
       "name": "AI for Green, Resilient and Sustainable Industry",
       "slots": [
         {
+          "id": 6,
           "class": "Emerging Solution",
           "organisation": "BEYONDDATA INFORMATION COMMUNICATION TECHNOLOGY LTD (BEYONDDATA ICT)",
           "title": "BSF AI Hub: Industrial AI for Circular Aquaculture & Insect Protein",
@@ -15,6 +16,7 @@
           "citation": "An AI-powered operating system that converts organic waste into insect protein and fish feed while monitoring water quality, predicting harvests and linking farmers to markets."
         },
         {
+          "id": 157,
           "class": "Emerging Solution",
           "organisation": "Yalong River Hydropower Development Company, Ltd. & Huawei Technologies Co., Ltd.",
           "title": "AI-Powered Green Energy Solution: Building Resilience in Harsh Scenarios",
@@ -23,6 +25,7 @@
           "citation": "An AI solution for wind and solar plants at high-altitude sites, using forecasting, diagnosis and robotic inspection to support safer remote operations."
         },
         {
+          "id": 126,
           "class": "Deployable Solution",
           "organisation": "SmartEye",
           "title": "AI-Powered Industrial Energy & Resource Optimization Platform",
@@ -36,6 +39,7 @@
       "name": "Embodied AI, Industrial Robotics and Smart Manufacturing",
       "slots": [
         {
+          "id": 15,
           "class": "Deployable Solution",
           "organisation": "AgiBot Innovation (Shanghai) Technology Co., Ltd.",
           "title": "AGIBOT G2 Humanoid Robot for Production Line Loading and Unloading",
@@ -44,6 +48,7 @@
           "citation": "A humanoid robot for loading and unloading production lines, combining visual-force perception, reinforcement learning and fleet scheduling. Key technology contributed by Shanghai Longcheer Technology Co., Ltd."
         },
         {
+          "id": 165,
           "class": "Deployable Solution",
           "organisation": "Unitree Robotics",
           "title": "AI-Powered Quadruped Robot Inspection for High-Risk Industrial Facilities",
@@ -57,6 +62,7 @@
       "name": "Industrial AI Models and Intelligent Decision-Making",
       "slots": [
         {
+          "id": 47,
           "class": "Emerging Solution",
           "organisation": "Concerned Youth Initiative for Climate Action (CYICA)",
           "title": "D-Sorghum AI: Decentralized Agricultural Diagnostic & Climate Adaptation Network",
@@ -65,6 +71,7 @@
           "citation": "A machine learning and decentralized data framework that supports drought-resilient sorghum yields and supply chains for smallholders in north-eastern Nigeria."
         },
         {
+          "id": 192,
           "class": "Deployable Solution",
           "organisation": "Infrared City GmbH",
           "title": "infrared.city: The Climate Intelligence Layer for Cities, Buildings, and Industry",
@@ -78,6 +85,7 @@
       "name": "Industrial Digital Infrastructure and Data Ecosystems",
       "slots": [
         {
+          "id": 35,
           "class": "Emerging Solution",
           "organisation": "Tamalaki Business Network Ltd",
           "title": "Factora IoT",
@@ -86,6 +94,7 @@
           "citation": "An AI copilot and live IoT layer inside a factory ERP, linking temperature, energy and machine data to batches, work orders and unit costs."
         },
         {
+          "id": 170,
           "class": "Deployable Solution",
           "organisation": "URAVU LABS PRIVATE LIMITED",
           "title": "Clausius Platform: AI-Driven Water-Positive Cooling and Renewable Water Generation",
@@ -94,6 +103,7 @@
           "citation": "A closed-loop cooling platform that uses real-time IoT data and industrial waste heat to reduce groundwater reliance in water-intensive industry."
         },
         {
+          "id": 217,
           "class": "Deployable Solution",
           "organisation": "Base Computing S.A.S.",
           "title": "PLASMA, the AI maintenance copilot for Latin America's agro-industrial plants",
@@ -107,6 +117,7 @@
       "name": "Industrial Ecosystem Enablers: Finance, Skills and Market Access",
       "slots": [
         {
+          "id": 114,
           "class": "Emerging Solution",
           "organisation": "Aseel Technology Corporation",
           "title": "Buy Good: AI market access for women-led small producers in Afghanistan",
@@ -115,6 +126,7 @@
           "citation": "A marketplace and payment network connecting women-led micro-enterprises in Afghanistan with international buyers, with AI support for listings, pricing signals and finance readiness."
         },
         {
+          "id": 36,
           "class": "Deployable Solution",
           "organisation": "Ministry of Basic and Senior Secondary Education (MBSSE), and EdTech Hub (AI Observatory)",
           "title": "EDITH",

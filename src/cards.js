@@ -124,7 +124,7 @@ const SolutionCards = {
           </div>
         </div>
         <div class="library-card-side">
-          <a class="btn primary" href="${this.profileUrl(row)}">View solution</a>
+          <a class="btn secondary" href="${this.profileUrl(row)}">View solution</a>
         </div>
       </article>
     `;

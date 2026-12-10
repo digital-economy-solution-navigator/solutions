@@ -16,7 +16,14 @@ function awardEscape(value) {
     .replace(/'/g, '&#39;');
 }
 
-function awardCard(slot, published) {
+function awardProfileUrl(slot, callYear) {
+  const query = new URLSearchParams(location.search).get('q');
+  return '?view=solution&year=' + encodeURIComponent(callYear) +
+    '&id=' + encodeURIComponent(String(slot.id)) +
+    (query ? '&q=' + encodeURIComponent(query) : '');
+}
+
+function awardCard(slot, published, callYear) {
   const named = published && slot.organisation && slot.title;
   const organisation = named
     ? awardEscape(slot.organisation)
@@ -30,6 +37,9 @@ function awardCard(slot, published) {
   const badge = slot.class
     ? `<span class="award-badge">${awardEscape(slot.class)}</span>`
     : '';
+  const viewButton = named && slot.id
+    ? `<a class="btn secondary award-view" href="${awardProfileUrl(slot, callYear)}">View solution</a>`
+    : '';
 
   return `
     <article class="award-card${named ? '' : ' award-card-empty'}">
@@ -38,6 +48,7 @@ function awardCard(slot, published) {
       ${named ? `<p class="award-title">${awardEscape(slot.title)}</p>` : ''}
       ${place ? `<p class="award-place">${place}</p>` : ''}
       <p class="award-citation">${citation}</p>
+      ${viewButton}
     </article>`;
 }
 
@@ -87,7 +98,7 @@ async function renderAwardWall() {
         <h3>${awardEscape(group.name)}</h3>
       </div>
       <div class="award-grid">
-        ${(group.slots || []).map(slot => awardCard(slot, published)).join('')}
+        ${(group.slots || []).map(slot => awardCard(slot, published, callYear)).join('')}
       </div>
     </div>`).join('');
 

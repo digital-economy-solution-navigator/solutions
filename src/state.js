@@ -97,12 +97,12 @@ class AppState {
   }
   
   /**
-   * Gets all solutions for a specific country
+   * Gets the currently filtered solutions for a specific country
    * @param {string} countryName - Name of the country
    * @returns {Array} Array of solutions for the country
    */
   getCountrySubmissions(countryName) {
-    return this.rawData.filter(r => r._country === countryName);
+    return this.getFilteredData().filter(r => r._country === countryName);
   }
   
   /**

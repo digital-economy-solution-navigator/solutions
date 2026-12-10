@@ -25,49 +25,6 @@ function initializeAboutToggle() {
 }
 
 /**
- * Initializes QR code modal functionality.
- * Both the submission QR and the temporary website QR use the same behaviour.
- */
-function initializeQRCodeModal() {
-  const configs = [
-    { modal: 'qrCodeModal', show: 'showQRCode', close: 'closeQRCode' },
-    { modal: 'websiteQRModal', show: 'showWebsiteQR', close: 'closeWebsiteQR' }
-  ];
-
-  configs.forEach(function (cfg) {
-    const modal = utils.el(cfg.modal);
-    const showBtn = utils.el(cfg.show);
-    const closeBtn = utils.el(cfg.close);
-
-    if (!modal || !showBtn || !closeBtn) {
-      console.warn('QR Code modal elements not found: ' + cfg.modal);
-      return;
-    }
-
-    function openModal() {
-      modal.style.display = 'block';
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeModal() {
-      modal.style.display = 'none';
-      document.body.style.overflow = anyOtherModalOpen() ? 'hidden' : 'auto';
-    }
-
-    showBtn.addEventListener('click', openModal);
-    closeBtn.addEventListener('click', closeModal);
-
-    window.addEventListener('click', function (event) {
-      if (event.target === modal) closeModal();
-    });
-
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && modal.style.display === 'block') closeModal();
-    });
-  });
-}
-
-/**
  * Initializes disclaimer button functionality
  * Sets up event listeners for show/hide/close actions
  */
@@ -132,7 +89,7 @@ function initializeDisclaimer() {
 let fullDisclaimerOpener = null;
 
 function anyOtherModalOpen() {
-  return ['qrCodeModal', 'websiteQRModal', 'fullDisclaimerModal', 'submissions-modal'].some(function (id) {
+  return ['fullDisclaimerModal', 'submissions-modal'].some(function (id) {
     const other = utils.el(id);
     return other && other.style.display === 'block';
   });
