@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/css/flag-icons.min.css">
   
   <!-- Modular CSS Styles -->
-  <link href="css/main.css?v=20261123" rel="stylesheet">
+  <link href="css/main.css?v=20261210" rel="stylesheet">
   <link href="css/flags.css" rel="stylesheet">
 </head>
 
@@ -45,6 +45,9 @@
         <button id="showWebsiteQR" class="btn secondary" title="Open website QR code">
           Website QR
         </button>
+        <a id="browseSolutions" class="btn primary" href="?view=list" title="Browse all solutions">
+          Browse solutions
+        </a>
         <button id="toggleKiosk" class="btn secondary" title="Show filter controls">
           Show Controls
         </button>
@@ -54,6 +57,12 @@
     </div>
     
     <div class="controls" id="controls">
+      <div class="search-row">
+        <label class="search-label" for="solutionSearch">Search solutions</label>
+        <input id="solutionSearch" type="search" placeholder="Title, organization, technology, country or theme" autocomplete="off" />
+        <button id="clearSearch" class="btn secondary" type="button">Clear</button>
+      </div>
+
       <!-- Desktop layout - all filters visible -->
       <div class="desktop-filters">
         <label>
@@ -165,6 +174,8 @@
       </div>
     </div>
   </header>
+
+  <div id="dashboardView" class="view">
 
   <!-- Information notice: prominent, compact, does not obstruct browsing -->
   <aside class="info-notice" role="note" aria-label="Information notice">
@@ -355,6 +366,40 @@
 
   </section>
 
+  </div>
+
+  <section id="listView" class="view library-shell" hidden>
+    <div class="library-toolbar">
+      <div>
+        <h2 class="library-heading">Browse solutions</h2>
+        <p class="library-subtitle" id="libraryCount">0 solutions</p>
+      </div>
+      <label class="library-sort">
+        Sort by
+        <select id="librarySort">
+          <option value="default">Submission order</option>
+          <option value="country">Country</option>
+          <option value="theme">Thematic area</option>
+          <option value="org">Organization</option>
+          <option value="award">Awardees first</option>
+        </select>
+      </label>
+    </div>
+    <div id="libraryList" class="library-list"></div>
+    <button id="libraryMore" class="btn secondary library-more" type="button">Load more solutions</button>
+  </section>
+
+  <section id="detailView" class="view library-shell" hidden>
+    <div class="detail-toolbar">
+      <a id="backToResults" class="btn secondary" href="?view=list">Back to results</a>
+      <div class="detail-nav">
+        <button id="detailPrev" class="btn secondary" type="button">Previous</button>
+        <button id="detailNext" class="btn secondary" type="button">Next</button>
+      </div>
+    </div>
+    <div id="detailContent"></div>
+  </section>
+
   <!-- Footer -->
   <footer>
     <div class="footer-content">
@@ -419,6 +464,10 @@
           <span class="btn-icon">🔗</span>
           <span class="btn-text">Site QR</span>
         </button>
+        <a id="mobileBrowseSolutions" class="btn primary mobile-btn" href="?view=list" title="Browse all solutions">
+          <span class="btn-icon">📋</span>
+          <span class="btn-text">Browse</span>
+        </a>
         <button id="mobileToggleKiosk" class="btn secondary mobile-btn" title="Show filter controls">
           <span class="btn-icon">⚙️</span>
           <span class="btn-text">Controls</span>
@@ -533,8 +582,12 @@
   <script src="src/utils.js"></script>
   <script src="src/theme.js"></script>
   <script src="src/data.js"></script>
+  <script src="src/search.js"></script>
+  <script src="src/cards.js"></script>
+  <script src="src/router.js"></script>
   <script src="src/state.js"></script>
   <script src="src/renderers.js"></script>
+  <script src="src/library.js"></script>
   <script src="src/map.js"></script>
   <script src="src/filters.js"></script>
   <script src="src/modals.js"></script>

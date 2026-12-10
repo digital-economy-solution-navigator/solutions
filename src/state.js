@@ -13,7 +13,8 @@ class AppState {
       country: new Set(),
       org: new Set(),
       maturity: new Set(),
-      sdg: new Set()
+      sdg: new Set(),
+      query: ''
     };
     this.countryRegionMapping = null;
     this.kiosk = CONFIG.DEFAULT_KIOSK_MODE; // Controls hidden initially
@@ -32,7 +33,8 @@ class AppState {
       (this.filters.country.size === 0 || this.filters.country.has(r._country)) &&
       (this.filters.org.size === 0 || this.filters.org.has(r._org)) &&
       (this.filters.maturity.size === 0 || this.filters.maturity.has(r._maturity)) &&
-      (this.filters.sdg.size === 0 || r._sdgs.some(s => this.filters.sdg.has(s)))
+      (this.filters.sdg.size === 0 || r._sdgs.some(s => this.filters.sdg.has(s))) &&
+      SolutionSearch.matches(r, this.filters.query)
     );
   }
   
@@ -45,8 +47,11 @@ class AppState {
       country: new Set(),
       org: new Set(),
       maturity: new Set(),
-      sdg: new Set()
+      sdg: new Set(),
+      query: ''
     };
+    const searchInput = utils.el('solutionSearch');
+    if (searchInput) searchInput.value = '';
     updateFilterUI(true); // Reset country/region options to show all available options
     updateFilterDisplay();
   }
@@ -149,163 +154,7 @@ class AppState {
             <a href="#disclaimer" class="disclaimer-link" data-open-disclaimer>Read the full disclaimer.</a>
           </div>
           <div class="solutions-list">
-            ${submissions.map((submission, index) => `
-              <div class="solution-card">
-                <div class="solution-header">
-                  <div class="solution-title">
-                    ${submission['Title'] || 'Untitled Solution'}
-                  </div>
-                </div>
-                <div class="solution-details">
-                  ${utils.orgName(publicText(submission['Name of your organization'])) ? `
-                    <div class="detail-row">
-                      <span class="label">🏢 Organization:</span>
-                      <span class="value org-name">${utils.orgName(publicText(submission['Name of your organization']))}</span>
-                    </div>
-                  ` : ''}
-                  <div class="detail-row">
-                    <span class="label">🏷️ Organization Type:</span>
-                    <span class="value">${utils.escapeHtml(submission._org)}</span>
-                  </div>
-                  <div class="detail-row">
-                    <span class="label">📈 Maturity:</span>
-                    <span class="value">${submission._maturity}</span>
-                  </div>
-                  <div class="detail-row">
-                    <span class="label">🎯 SDGs:</span>
-                    <span class="value">${submission._sdgs.map(sdg => utils.formatSdgWithIcon(sdg)).join(', ')}</span>
-                  </div>
-                  ${submission._theme ? `
-                    <div class="detail-row">
-                      <span class="label">🎨 Theme:</span>
-                      <span class="value">${submission._theme}</span>
-                    </div>
-                  ` : ''}
-                </div>
-                
-                <!-- Expandable Details Section -->
-                <div class="solution-expandable" id="expandable-${index}">
-                  <p class="applicant-source-note"><span class="source-tag">Applicant-reported</span> Except for the AI-generated summary, the details below reproduce the applicant's submission and are not independently verified.</p>
-                  ${submission['Summary'] ? `
-                    <div class="expandable-section" data-section="summary">
-                      <h4>🤖 AI Summary</h4>
-                      <div class="ai-summary-disclaimer">
-                        <small>⚠️ AI-generated from the applicant's submission, for informational purposes only. It is not an independent verification of the reported claims.</small>
-                      </div>
-                      <div class="text-content" data-full-text="${submission['Summary'].replace(/"/g, '&quot;')}">
-                        ${utils.escapeHtml(utils.truncateText(submission['Summary'], 200))}
-                      </div>
-                      ${submission['Summary'].length > 200 ? `
-                        <button class="read-more-btn" onclick="utils.toggleReadMore('expandable-${index}', 'summary')">Read More</button>
-                      ` : ''}
-                    </div>
-                  ` : ''}
-                  
-                  ${submission['Problem Statement'] ? `
-                    <div class="expandable-section" data-section="problem">
-                      <h4>🔍 Problem Statement</h4>
-                      <div class="text-content" data-full-text="${submission['Problem Statement'].replace(/"/g, '&quot;')}">
-                        ${utils.escapeHtml(utils.truncateText(submission['Problem Statement'], 200))}
-                      </div>
-                      ${submission['Problem Statement'].length > 200 ? `
-                        <button class="read-more-btn" onclick="utils.toggleReadMore('expandable-${index}', 'problem')">Read More</button>
-                      ` : ''}
-                    </div>
-                  ` : ''}
-                  
-                  ${submission['Solution Overview'] ? `
-                    <div class="expandable-section" data-section="solution">
-                      <h4>💡 Solution Overview <span class="source-tag">Applicant-reported</span></h4>
-                      <div class="text-content" data-full-text="${submission['Solution Overview'].replace(/"/g, '&quot;')}">
-                        ${utils.escapeHtml(utils.truncateText(submission['Solution Overview'], 200))}
-                      </div>
-                      ${submission['Solution Overview'].length > 200 ? `
-                        <button class="read-more-btn" onclick="utils.toggleReadMore('expandable-${index}', 'solution')">Read More</button>
-                      ` : ''}
-                    </div>
-                  ` : ''}
-                  
-                  ${submission['Implementation location(s)'] ? `
-                    <div class="expandable-section" data-section="location">
-                      <h4>📍 Implementation Location(s)</h4>
-                      <div class="text-content" data-full-text="${submission['Implementation location(s)'].replace(/"/g, '&quot;')}">
-                        ${utils.escapeHtml(utils.truncateText(submission['Implementation location(s)'], 200))}
-                      </div>
-                      ${submission['Implementation location(s)'].length > 200 ? `
-                        <button class="read-more-btn" onclick="utils.toggleReadMore('expandable-${index}', 'location')">Read More</button>
-                      ` : ''}
-                    </div>
-                  ` : ''}
-                  
-                  ${submission['Desired impact'] ? `
-                    <div class="expandable-section" data-section="impact">
-                      <h4>🎯 Desired Impact <span class="source-tag">Applicant-reported</span></h4>
-                      <div class="text-content" data-full-text="${submission['Desired impact'].replace(/"/g, '&quot;')}">
-                        ${utils.escapeHtml(utils.truncateText(submission['Desired impact'], 200))}
-                      </div>
-                      ${submission['Desired impact'].length > 200 ? `
-                        <button class="read-more-btn" onclick="utils.toggleReadMore('expandable-${index}', 'impact')">Read More</button>
-                      ` : ''}
-                    </div>
-                  ` : ''}
-                  
-                  ${submission['Key technologies'] ? `
-                    <div class="expandable-section" data-section="technologies">
-                      <h4>⚙️ Key Technologies</h4>
-                      <div class="text-content" data-full-text="${submission['Key technologies'].replace(/"/g, '&quot;')}">
-                        ${utils.escapeHtml(utils.truncateText(submission['Key technologies'], 200))}
-                      </div>
-                      ${submission['Key technologies'].length > 200 ? `
-                        <button class="read-more-btn" onclick="utils.toggleReadMore('expandable-${index}', 'technologies')">Read More</button>
-                      ` : ''}
-                    </div>
-                  ` : ''}
-                  
-                  ${submission['Duration to pilot in a new geography'] ? `
-                    <div class="expandable-section" data-section="duration">
-                      <h4>⏱️ Duration to Pilot in New Geography</h4>
-                      <div class="text-content" data-full-text="${submission['Duration to pilot in a new geography'].replace(/"/g, '&quot;')}">
-                        ${utils.escapeHtml(utils.truncateText(submission['Duration to pilot in a new geography'], 200))}
-                      </div>
-                      ${submission['Duration to pilot in a new geography'].length > 200 ? `
-                        <button class="read-more-btn" onclick="utils.toggleReadMore('expandable-${index}', 'duration')">Read More</button>
-                      ` : ''}
-                    </div>
-                  ` : ''}
-                  
-                  ${submission['Unique Characteristics'] ? `
-                    <div class="expandable-section" data-section="unique">
-                      <h4>✨ Unique Characteristics</h4>
-                      <div class="text-content" data-full-text="${submission['Unique Characteristics'].replace(/"/g, '&quot;')}">
-                        ${utils.escapeHtml(utils.truncateText(submission['Unique Characteristics'], 200))}
-                      </div>
-                      ${submission['Unique Characteristics'].length > 200 ? `
-                        <button class="read-more-btn" onclick="utils.toggleReadMore('expandable-${index}', 'unique')">Read More</button>
-                      ` : ''}
-                    </div>
-                  ` : ''}
-                  
-                  ${submission['Testimonials and Endorsements'] ? `
-                    <div class="expandable-section" data-section="testimonials">
-                      <h4>🏆 Testimonials and Endorsements <span class="source-tag">Applicant-reported</span></h4>
-                      <div class="text-content" data-full-text="${submission['Testimonials and Endorsements'].replace(/"/g, '&quot;')}">
-                        ${utils.escapeHtml(utils.truncateText(submission['Testimonials and Endorsements'], 200))}
-                      </div>
-                      ${submission['Testimonials and Endorsements'].length > 200 ? `
-                        <button class="read-more-btn" onclick="utils.toggleReadMore('expandable-${index}', 'testimonials')">Read More</button>
-                      ` : ''}
-                    </div>
-                  ` : ''}
-                </div>
-                
-                <div class="solution-actions">
-                  <button class="toggle-details-btn" onclick="utils.toggleSolutionDetails('expandable-${index}')">
-                    <span class="toggle-text">Show Details</span>
-                    <span class="toggle-icon">▼</span>
-                  </button>
-                </div>
-              </div>
-            `).join('')}
+            ${submissions.map((submission, index) => SolutionCards.modalCard(submission, index)).join('')}
           </div>
         </div>
       </div>

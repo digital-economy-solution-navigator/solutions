@@ -65,7 +65,6 @@ async function loadDataset(year) {
   });
   fillSelect('fSDG', sdgValues.map(sdg => utils.formatSdgWithIcon(sdg)));
 
-  renderAll();
   updateFilterDisplay();
   if (typeof syncMobileFilters === 'function') syncMobileFilters();
 
@@ -73,9 +72,52 @@ async function loadDataset(year) {
 
   YearSwitch.current = year;
   YearSwitch.paint();
-  const url = new URL(location.href);
-  url.searchParams.set('year', year);
-  history.replaceState(null, '', url);
+  AppRouter.navigate({ year: year }, true);
+}
+
+/**
+ * Shows the view selected by the URL and renders only that view.
+ */
+async function setView() {
+  const state = AppRouter.parse();
+  const dashboard = document.getElementById('dashboardView');
+  const list = document.getElementById('listView');
+  const detail = document.getElementById('detailView');
+  const controls = document.getElementById('controls');
+  const kioskButton = document.getElementById('toggleKiosk');
+
+  if (dashboard) dashboard.hidden = state.view !== 'dashboard';
+  if (list) list.hidden = state.view !== 'list';
+  if (detail) detail.hidden = state.view !== 'solution';
+  if (controls) {
+    controls.hidden = state.view === 'solution';
+    if (state.view === 'list') controls.classList.add('show');
+    else if (state.view === 'dashboard') controls.classList.toggle('show', !appState.kiosk);
+  }
+  if (kioskButton) {
+    kioskButton.hidden = state.view === 'solution';
+    if (state.view === 'list') kioskButton.textContent = 'Hide Controls';
+  }
+  if (state.view !== 'solution') {
+    const staleDetail = document.getElementById('detailContent');
+    if (staleDetail) staleDetail.innerHTML = '';
+  }
+
+  const searchInput = document.getElementById('solutionSearch');
+  if (searchInput && searchInput.value !== state.q) searchInput.value = state.q;
+  appState.filters.query = state.q;
+
+  document.querySelectorAll('#browseSolutions, #mobileBrowseSolutions').forEach(function (link) {
+    link.href = '?view=list&year=' + encodeURIComponent(YearSwitch.current);
+  });
+
+  if (state.view === 'dashboard') {
+    renderAll();
+  } else if (state.view === 'list') {
+    await LibraryView.renderList();
+  } else {
+    LibraryView.renderDetail(state.id);
+  }
 }
 
 /**
@@ -97,11 +139,27 @@ async function renderAwardsForYear(awardsPath) {
   if (typeof renderAwardWall === 'function') await renderAwardWall();
 }
 
+/** Re-renders the current view without changing visibility or year state. */
+async function refreshCurrentView() {
+  const state = AppRouter.parse();
+  if (state.view === 'dashboard') renderAll();
+  else if (state.view === 'list') await LibraryView.renderList();
+  else LibraryView.renderDetail(state.id);
+}
+
 /** Public entry point used by the header and mobile year buttons. */
 window.switchDashboardYear = async function (year) {
   if (!YEAR_DATASETS[year] || year === YearSwitch.current) return;
   if (typeof appState.hideSubmissionsModal === 'function') appState.hideSubmissionsModal();
+
+  // Call IDs are not stable across years. A detail URL must never keep the
+  // previous call's ID, so switch back to the list before changing the year.
+  if (AppRouter.parse().view === 'solution') {
+    AppRouter.navigate({ view: 'list', id: null }, true);
+  }
+
   await loadDataset(year);
+  await setView();
 };
 
 // ============================================================================
@@ -136,6 +194,33 @@ async function init() {
   });
   utils.el('toggleKiosk')?.addEventListener('click', toggleKioskMode);
   utils.el('toggleTheme')?.addEventListener('click', () => { ThemeManager.toggle(); });
+
+  const searchInput = utils.el('solutionSearch');
+  searchInput?.addEventListener('input', utils.debounce(() => {
+    const value = searchInput.value.trim();
+    appState.filters.query = value;
+    AppRouter.navigate({ q: value }, true);
+    refreshCurrentView();
+  }, 250));
+
+  utils.el('clearSearch')?.addEventListener('click', () => {
+    if (searchInput) searchInput.value = '';
+    appState.filters.query = '';
+    AppRouter.navigate({ q: null }, true);
+    refreshCurrentView();
+  });
+
+  utils.el('librarySort')?.addEventListener('change', () => {
+    LibraryView.limit = 50;
+    LibraryView.renderList();
+  });
+
+  utils.el('libraryMore')?.addEventListener('click', () => {
+    LibraryView.limit += 50;
+    LibraryView.renderList();
+  });
+
+  window.addEventListener('popstate', () => { setView(); });
   
   // Add window resize listener to re-render charts for responsive behavior
   let resizeTimeout;
@@ -158,6 +243,7 @@ async function init() {
   // Load the selected call year. Both datasets use the same rendering path.
   YearSwitch.init();
   await loadDataset(YearSwitch.current);
+  await setView();
 
   // Update map projection button text
   appState.updateMapProjectionButton();
@@ -166,14 +252,16 @@ async function init() {
   // Don't call toggleKioskMode() as it would flip the default state
   // Instead, directly apply the kiosk state
   const controls = utils.el('controls');
-  if (appState.kiosk) {
-    controls.classList.remove('show');
-    utils.el('toggleKiosk').textContent = 'Show Controls';
-    utils.el('toggleKiosk').title = 'Show filter controls';
-  } else {
-    controls.classList.add('show');
-    utils.el('toggleKiosk').textContent = 'Hide Controls';
-    utils.el('toggleKiosk').title = 'Hide filter controls';
+  if (AppRouter.parse().view === 'dashboard') {
+    if (appState.kiosk) {
+      controls.classList.remove('show');
+      utils.el('toggleKiosk').textContent = 'Show Controls';
+      utils.el('toggleKiosk').title = 'Show filter controls';
+    } else {
+      controls.classList.add('show');
+      utils.el('toggleKiosk').textContent = 'Hide Controls';
+      utils.el('toggleKiosk').title = 'Hide filter controls';
+    }
   }
 }
 
