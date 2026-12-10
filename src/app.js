@@ -202,8 +202,10 @@ async function init() {
   // Set up event listeners with debounced updates
   ['fRegion', 'fCountry', 'fOrg', 'fMaturity', 'fSDG'].forEach(id => {
     utils.el(id)?.addEventListener('change', utils.debounce(() => { 
-      setFilterFromSelect(id); 
-      renderAll(); 
+      setFilterFromSelect(id);
+      // The large filters also drive the solution list and detail views.
+      // A dashboard-only render would leave those views showing stale rows.
+      refreshCurrentView();
     }, CONFIG.RENDER_DEBOUNCE_DELAY));
   });
   
